@@ -1,3 +1,9 @@
+---
+layout: default
+title: Aircraft
+nav_order: 2
+---
+
 # Aircraft
 
 This section covers general aircraft-related operational topics relevant to air cargo handling.
