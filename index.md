@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # CargoAbility Operations
 
 An open knowledge base for air cargo operations, administration and compliance.
