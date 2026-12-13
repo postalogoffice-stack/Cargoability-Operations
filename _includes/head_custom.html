@@ -36,17 +36,49 @@
     color: #064F85 !important;
   }
 
-  /* Header - Blue banner */
+  /* Header - fixed at the top */
 
   .site-header {
-    background-color: #1261A0 !important;
+    position: sticky !important;
+    top: 0;
+    z-index: 1000;
+    background-color: rgba(18, 97, 160, 1) !important;
     border-bottom: none !important;
+    transition: background-color 0.25s ease,
+                backdrop-filter 0.25s ease;
   }
 
   .site-title,
   .site-title:hover {
     color: #FFFFFF !important;
     font-weight: 700;
+  }
+
+  /* Header becomes slightly translucent while scrolling */
+
+  .site-header.is-scrolled {
+    background-color: rgba(18, 97, 160, 0.88) !important;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  /* Hamburger menu - white icon */
+
+  #menu-button,
+  #menu-button:hover,
+  #menu-button:focus {
+    color: #FFFFFF !important;
+    background-color: transparent !important;
+  }
+
+  #menu-button svg,
+  #menu-button svg use,
+  #menu-button svg path,
+  #menu-button svg line,
+  #menu-button svg rect {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+    stroke: #FFFFFF !important;
   }
 
   /* Sidebar */
@@ -78,3 +110,20 @@
     color: #1261A0;
   }
 </style>
+
+<script>
+  /* Header transparency on scroll */
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const header = document.querySelector(".site-header");
+
+    if (!header) return;
+
+    function updateHeader() {
+      header.classList.toggle("is-scrolled", window.scrollY > 20);
+    }
+
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+  });
+</script>
