@@ -1,8 +1,12 @@
+
 title: CargoAbility Operations
 description: Open air cargo operations knowledge base
-theme: just-the-docs
 
-# UI adjustments
+remote_theme: just-the-docs/just-the-docs@v0.12.0
+
 search_enabled: false
 heading_anchors: false
 color_scheme: light
+
+plugins:
+  - jekyll-remote-theme
